@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171713">
+  <title>Leemah Luxe | Modern Menswear</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --black: #171713;
+      --cream: #f5f1e8;
+      --gold: #b9a477;
+      --muted: #8a877e;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--black);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    header {
+      padding: 22px 20px;
+      border-bottom: 1px solid #d9d2c4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .store-icon {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--gold);
+      display: grid;
+      place-items: center;
+      position: relative;
+      font-size: 19px;
+      letter-spacing: -5px;
+      padding-right: 5px;
+    }
+
+    .brand-name {
+      font-size: 18px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .brand-subtitle {
+      margin-top: 5px;
+      font-family: Arial, sans-serif;
+      font-size: 9px;
+      letter-spacing: 3px;
+      color: #777166;
+      text-transform: uppercase;
+    }
+
+    .header-label {
+      font-family: Arial, sans-serif;
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #777166;
+    }
+
+    .intro {
+      padding: 52px 20px 28px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #82765b;
+      margin-bottom: 17px;
+    }
+
+    h1 {
+      font-weight: normal;
+      font-size: clamp(38px, 9vw, 66px);
+      line-height: 1.02;
+      letter-spacing: -2px;
+    }
+
+    h1 em {
+      color: #93815b;
+      font-weight: normal;
+    }
+
+    .intro p {
+      margin: 18px auto 0;
+      max-width: 310px;
+      color: #716d64;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .collection {
+      padding: 12px 0 36px;
+    }
+
+    .section-heading {
+      padding: 0 20px 17px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .section-heading span:last-child {
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    .image-row {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 0 20px 16px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: thin;
+      scrollbar-color: var(--gold) transparent;
+    }
+
+    .product {
+      flex: 0 0 72%;
+      max-width: 280px;
+      scroll-snap-align: start;
+    }
+
+    .product img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      display: block;
+      background: #ded8cc;
+    }
+
+    .product-caption {
+      padding-top: 12px;
+    }
+
+    .product-caption h2 {
+      font-size: 17px;
+      font-weight: normal;
+    }
+
+    .product-caption p {
+      margin-top: 6px;
+      font-family: Arial, sans-serif;
+      color: #777166;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .order {
+      background: var(--black);
+      color: var(--cream);
+      padding: 42px 20px 38px;
+      text-align: center;
+    }
+
+    .order .eyebrow {
+      color: var(--gold);
+    }
+
+    .order h2 {
+      font-size: 35px;
+      line-height: 1.15;
+      font-weight: normal;
+      margin-bottom: 14px;
+    }
+
+    .order p {
+      max-width: 300px;
+      margin: 0 auto 25px;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      line-height: 1.8;
+      color: #c7c1b5;
+    }
+
+    .whatsapp-button {
+      display: flex;
+      width: 100%;
+      min-height: 64px;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: var(--gold);
+      color: #171713;
+      text-decoration: none;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border: 0;
+      padding: 18px;
+    }
+
+    .whatsapp-button:active {
+      opacity: 0.8;
+    }
+
+    .order-note {
+      display: block;
+      margin-top: 15px;
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      letter-spacing: 1px;
+      color: #aaa396;
+    }
+
+    footer {
+      background: var(--black);
+      color: #aaa396;
+      border-top: 1px solid #37352d;
+      text-align: center;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    @media (min-width: 700px) {
+      .intro {
+        padding-top: 80px;
+        padding-bottom: 48px;
+      }
+
+      .image-row {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        overflow: visible;
+      }
+
+      .product {
+        max-width: none;
+        min-width: 0;
+      }
+
+      .product img {
+        height: 300px;
+      }
+
+      .whatsapp-button {
+        max-width: 540px;
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="brand">
+      <div class="store-icon" aria-label="Leemah Luxe LL logo">
+        <span>LL</span>
+      </div>
+      <div>
+        <div class="brand-name">Leemah Luxe</div>
+        <div class="brand-subtitle">Modern Menswear</div>
+      </div>
+    </div>
+
+    <div class="header-label">The Collection</div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="eyebrow">Considered Style · Modern Luxury</div>
+      <h1>Wear it<br><em>with intention.</em></h1>
+      <p>Refined menswear for the man who knows that the details matter.</p>
+    </section>
+
+    <section class="collection">
+      <div class="section-heading">
+        <span>Selected Pieces</span>
+        <span>01 — 05 · Swipe to explore</span>
+      </div>
+
+      <div class="image-row">
+        <article class="product">
+          <img
+            src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=700&q=80"
+            alt="Minimal modern menswear"
+            loading="lazy"
+          >
+          <div class="product-caption">
+            <h2>Everyday Essentials</h2>
+            <p>Understated. Refined.</p>
+          </div>
+        </article>
+
+        <article class="product">
+          <img
+            src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=700&q=80"
+            alt="Contemporary men's outfit"
+            loading="lazy"
+          >
+          <div class="product-caption">
+            <h2>The Modern Fit</h2>
+            <p>Made to stand apart.</p>
+          </div>
+        </article>
+
+        <article class="product">
+          <img
+            src="https://images.unsplash.com/photo-1593032465175-481ac7f401a0?auto=format&fit=crop&w=700&q=80"
+            alt="Classic tailored menswear"
+            loading="lazy"
+          >
+          <div class="product-caption">
+            <h2>Classic Tailoring</h2>
+            <p>Elegance in detail.</p>
+          </div>
+        </article>
+
+        <article class="product">
+          <img
+            src="https://images.unsplash.com/photo-1618354691229-88d47f285158?auto=format&fit=crop&w=700&q=80"
+            alt="Elevated casual clothing"
+            loading="lazy"
+          >
+          <div class="product-caption">
+            <h2>Elevated Casual</h2>
+            <p>Effortless confidence.</p>
+          </div>
+        </article>
+
+        <article class="product">
+          <img
+            src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=700&q=80"
+            alt="Smart occasion wear"
+            loading="lazy"
+          >
+          <div class="product-caption">
+            <h2>Occasion Wear</h2>
+            <p>Arrive differently.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="order" id="order">
+      <div class="eyebrow">Your Style, Your Choice</div>
+      <h2>Find your next<br>signature look.</h2>
+      <p>Explore the collection and order directly through WhatsApp. We're ready when you are.</p>
+
+      <a
+        class="whatsapp-button"
+        id="whatsapp-order"
+        href="https://wa.me/2348037691354?text=Hello%20Leemah%20Luxe%2C%20I%27d%20like%20to%20explore%20your%20collection."
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span aria-hidden="true">↗</span>
+        Order on WhatsApp
+      </a>
+
+      <span class="order-note">Personal service · Direct ordering</span>
+    </section>
+  </main>
+
+  <footer>
+    Leemah Luxe · Modern Menswear · <span id="year"></span>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const orderButton = document.getElementById("whatsapp-order");
+
+    orderButton.addEventListener("click", function () {
+      const message =
+        "Hello Leemah Luxe, I'd like to explore your collection and place an order.";
+
+      orderButton.href =
+        "https://wa.me/2348037691354?text=" + encodeURIComponent(message);
+    });
+  </script>
+</body>
+</html>
