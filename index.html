@@ -50,7 +50,7 @@
     }
 
     .announcement {
-      padding: 10px 16px;
+      padding: 9px 16px;
       background: var(--wine);
       color: #f7eeea;
       text-align: center;
@@ -59,8 +59,8 @@
     }
 
     header {
-      min-height: 88px;
-      padding: 20px 6%;
+      min-height: 82px;
+      padding: 18px 5%;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -70,7 +70,7 @@
 
     .brand {
       font-family: var(--serif);
-      font-size: 31px;
+      font-size: 30px;
       font-weight: 500;
       letter-spacing: 1px;
       color: var(--burgundy);
@@ -84,47 +84,47 @@
       padding-bottom: 5px;
     }
 
-    .intro {
-      padding: 29px 6% 31px;
-      background: #eee3df;
-      text-align: center;
-    }
-
-    .intro p {
-      max-width: 760px;
-      margin: 0 auto;
-      color: var(--wine);
-      font-family: var(--serif);
-      font-size: clamp(21px, 3.2vw, 30px);
-      line-height: 1.4;
-    }
-
     main {
-      width: min(1120px, 90%);
+      width: 100%;
+      padding: 0 5%;
+    }
+
+    .brand-intro {
+      max-width: 1440px;
       margin: 0 auto;
+      padding: 25px 0 22px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 30px;
+      border-bottom: 1px solid var(--line);
     }
 
-    .collection {
-      padding: 42px 0 75px;
-    }
-
-    .collection-heading {
-      margin-bottom: 25px;
-      text-align: center;
-    }
-
-    .collection-heading h1 {
+    .brand-intro p {
       margin: 0;
       color: var(--wine);
       font-family: var(--serif);
-      font-size: 35px;
-      font-weight: 400;
+      font-size: clamp(17px, 2vw, 22px);
+      line-height: 1.45;
+    }
+
+    .brand-intro small {
+      flex-shrink: 0;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    .collection {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 28px 0 65px;
     }
 
     .products {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 27px;
+      gap: 24px;
     }
 
     .product {
@@ -134,7 +134,7 @@
     .product-photo {
       width: 100%;
       aspect-ratio: 4 / 5;
-      max-height: 410px;
+      max-height: 490px;
       overflow: hidden;
       background: var(--blush);
     }
@@ -152,13 +152,13 @@
     }
 
     .product-details {
-      padding: 14px 1px 0;
+      padding: 13px 1px 0;
     }
 
     .product-name {
       margin: 0;
       font-family: var(--serif);
-      font-size: 23px;
+      font-size: clamp(21px, 2vw, 27px);
       line-height: 1.25;
       font-weight: 500;
       color: var(--wine);
@@ -169,8 +169,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-top: 12px;
-      padding-top: 12px;
+      margin-top: 11px;
+      padding-top: 11px;
       border-top: 1px solid var(--line);
     }
 
@@ -183,7 +183,8 @@
 
     .product-order {
       display: inline-block;
-      padding: 9px 17px;
+      min-width: 76px;
+      padding: 9px 15px;
       background: var(--burgundy);
       color: white;
       font-size: 10px;
@@ -198,13 +199,13 @@
     }
 
     footer {
-      padding: 39px 6% 27px;
+      padding: 34px 5% 24px;
       background: var(--wine);
       color: #f8f1ed;
     }
 
     .footer-inner {
-      width: min(1120px, 100%);
+      max-width: 1440px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -225,9 +226,9 @@
     }
 
     .copyright {
-      width: min(1120px, 100%);
-      margin: 27px auto 0;
-      padding-top: 17px;
+      max-width: 1440px;
+      margin: 24px auto 0;
+      padding-top: 15px;
       border-top: 1px solid rgba(255,255,255,.18);
       color: #d0bfc0;
       font-size: 10px;
@@ -263,8 +264,8 @@
 
     @media (max-width: 760px) {
       header {
-        min-height: 78px;
-        padding: 18px 5%;
+        min-height: 72px;
+        padding: 16px 5%;
       }
 
       .brand {
@@ -272,28 +273,34 @@
       }
 
       main {
-        width: 92%;
+        padding: 0 4%;
       }
 
-      .intro {
-        padding: 25px 6%;
+      .brand-intro {
+        padding: 19px 0 17px;
+        display: block;
+      }
+
+      .brand-intro p {
+        font-size: 18px;
+      }
+
+      .brand-intro small {
+        display: block;
+        margin-top: 9px;
       }
 
       .collection {
-        padding: 34px 0 55px;
-      }
-
-      .collection-heading h1 {
-        font-size: 30px;
+        padding: 20px 0 48px;
       }
 
       .products {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 28px 15px;
+        gap: 25px 14px;
       }
 
       .product-photo {
-        max-height: 340px;
+        max-height: 390px;
       }
 
       .product-name {
@@ -301,24 +308,30 @@
       }
 
       .product-purchase {
-        align-items: flex-start;
-        flex-direction: column;
+        align-items: center;
+        flex-wrap: wrap;
       }
 
       .product-order {
-        min-width: 85px;
+        min-width: 65px;
+        padding: 8px 12px;
+      }
+
+      footer {
+        padding-left: 5%;
+        padding-right: 5%;
       }
 
       .footer-inner {
         align-items: flex-start;
         flex-direction: column;
-        gap: 12px;
+        gap: 10px;
       }
     }
 
     @media (max-width: 390px) {
       .products {
-        gap: 24px 12px;
+        gap: 22px 11px;
       }
 
       .product-name {
@@ -349,92 +362,57 @@
 
 <body>
 
-  <div class="announcement">
-    LEEMAH LUXE
-  </div>
+  <div class="announcement">LEEMAH LUXE</div>
 
   <header>
     <a class="brand" href="#">Leemah Luxe</a>
     <a class="header-link" href="#collection">Shop collection</a>
   </header>
 
-  <section class="intro">
-    <p>
-      Stylish Fashion at affordable prices. Ready made wears and Quality Fabrics in bulk and retail.
-    </p>
-  </section>
-
   <main>
+    <section class="brand-intro">
+      <p>Stylish Fashion at affordable prices. Ready made wears and Quality Fabrics in bulk and retail.</p>
+      <small>Ready-to-wear · Fabrics · Bulk & Retail</small>
+    </section>
+
     <section class="collection" id="collection">
-
-      <div class="collection-heading">
-        <h1>Our Collection</h1>
-      </div>
-
       <div class="products">
 
         <article class="product">
           <div class="product-photo">
-            <img
-              src="resort.jpg.JPG"
-              alt="The Resort Co-ord"
-              fetchpriority="high"
-            >
+            <img src="resort.jpg.JPG" alt="Beach & Resort Wear" fetchpriority="high">
           </div>
           <div class="product-details">
-            <h2 class="product-name">The Resort Co-ord</h2>
+            <h2 class="product-name">Beach &amp; Resort Wear</h2>
             <div class="product-purchase">
               <span class="price">₦64,999</span>
-              <a
-                class="product-order"
-                href="https://wa.me/2348037691354?text=Hello%20Leemah%20Luxe%2C%20I%27d%20like%20to%20buy%20The%20Resort%20Co-ord."
-                target="_blank"
-                rel="noopener noreferrer"
-              >BUY</a>
+              <a class="product-order" href="https://wa.me/2348037691354?text=Hello%20Leemah%20Luxe%2C%20I%27d%20like%20to%20buy%20Beach%20%26%20Resort%20Wear." target="_blank" rel="noopener noreferrer">BUY</a>
             </div>
           </div>
         </article>
 
         <article class="product">
           <div class="product-photo">
-            <img
-              src="powder.jpg.JPG"
-              alt="Powder Kaftan Set"
-              loading="lazy"
-            >
+            <img src="powder.jpg.JPG" alt="Simple Native Attire" loading="lazy">
           </div>
           <div class="product-details">
-            <h2 class="product-name">Powder Kaftan Set</h2>
+            <h2 class="product-name">Simple Native Attire</h2>
             <div class="product-purchase">
               <span class="price">₦64,999</span>
-              <a
-                class="product-order"
-                href="https://wa.me/2348037691354?text=Hello%20Leemah%20Luxe%2C%20I%27d%20like%20to%20buy%20the%20Powder%20Kaftan%20Set."
-                target="_blank"
-                rel="noopener noreferrer"
-              >BUY</a>
+              <a class="product-order" href="https://wa.me/2348037691354?text=Hello%20Leemah%20Luxe%2C%20I%27d%20like%20to%20buy%20Simple%20Native%20Attire." target="_blank" rel="noopener noreferrer">BUY</a>
             </div>
           </div>
         </article>
 
         <article class="product">
           <div class="product-photo">
-            <img
-              src="mocha.jpg.JPG"
-              alt="Mocha Lace Tunic"
-              loading="lazy"
-            >
+            <img src="mocha.jpg.JPG" alt="Premium Tunic" loading="lazy">
           </div>
           <div class="product-details">
-            <h2 class="product-name">Mocha Lace Tunic</h2>
+            <h2 class="product-name">Premium Tunic</h2>
             <div class="product-purchase">
               <span class="price">₦64,999</span>
-              <a
-                class="product-order"
-                href="https://wa.me/2348037691354?text=Hello%20Leemah%20Luxe%2C%20I%27d%20like%20to%20buy%20the%20Mocha%20Lace%20Tunic."
-                target="_blank"
-                rel="noopener noreferrer"
-              >BUY</a>
+              <a class="product-order" href="https://wa.me/2348037691354?text=Hello%20Leemah%20Luxe%2C%20I%27d%20like%20to%20buy%20Premium%20Tunic." target="_blank" rel="noopener noreferrer">BUY</a>
             </div>
           </div>
         </article>
