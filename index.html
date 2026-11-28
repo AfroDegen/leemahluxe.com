@@ -94,30 +94,47 @@
     .hero {
       max-width: 1440px;
       margin: 0 auto;
-      padding: 48px 0 50px;
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(280px, .75fr);
-      align-items: center;
-      gap: clamp(32px, 7vw, 100px);
+      padding: 42px 0 48px;
       border-bottom: 1px solid var(--line);
     }
 
-    .hero-copy {
-      max-width: 650px;
-    }
-
     .hero h1 {
-      margin: 0 0 22px;
+      max-width: 850px;
+      margin: 0 auto 28px;
       color: var(--wine);
       font-family: var(--serif);
       font-size: clamp(34px, 5vw, 62px);
       font-weight: 500;
       line-height: 1.12;
+      text-align: center;
+    }
+
+    /* RECTANGULAR OWNER IMAGE AREA */
+
+    .owner-photo-placeholder {
+      width: 100%;
+      max-width: 1100px;
+      aspect-ratio: 16 / 7;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--blush);
+      color: var(--burgundy);
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      overflow: hidden;
+    }
+
+    .hero-copy {
+      max-width: 760px;
+      margin: 30px auto 0;
+      text-align: center;
     }
 
     .hero-intro {
       margin: 0;
-      max-width: 560px;
       color: var(--muted);
       font-size: clamp(15px, 1.5vw, 17px);
       line-height: 1.85;
@@ -125,7 +142,7 @@
 
     .hero-action {
       display: inline-block;
-      margin-top: 27px;
+      margin-top: 24px;
       padding: 14px 22px;
       background: var(--burgundy);
       color: #fff;
@@ -139,21 +156,10 @@
       background: var(--wine);
     }
 
-    /* OWNER PHOTO PLACEHOLDER */
-
-    .owner-photo-placeholder {
-      width: 100%;
-      max-width: 390px;
-      justify-self: end;
-      aspect-ratio: 4 / 5;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--blush);
-      color: var(--burgundy);
-      font-size: 10px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
+    .response-note {
+      margin-top: 15px;
+      font-size: 13px;
+      color: var(--muted);
     }
 
     /* COLLECTION */
@@ -335,21 +341,23 @@
 
       .hero {
         padding: 32px 0 35px;
-        grid-template-columns: 1fr;
-        gap: 26px;
       }
 
       .hero h1 {
+        margin-bottom: 22px;
         font-size: clamp(35px, 9vw, 48px);
+      }
+
+      .owner-photo-placeholder {
+        aspect-ratio: 5 / 4;
+      }
+
+      .hero-copy {
+        margin-top: 24px;
       }
 
       .hero-intro {
         font-size: 15px;
-      }
-
-      .owner-photo-placeholder {
-        max-width: none;
-        aspect-ratio: 5 / 4;
       }
 
       .collection {
@@ -437,15 +445,25 @@
 
   <main>
 
-    <!-- HERO INTRODUCTION -->
+    <!-- HERO -->
 
     <section class="hero" aria-labelledby="hero-title">
 
-      <div class="hero-copy">
+      <h1 id="hero-title">
+        Making you look good is what we do best.
+      </h1>
 
-        <h1 id="hero-title">
-          Making you look good is what we do best.
-        </h1>
+      <!-- Replace this placeholder with Leemah's rectangular portrait -->
+
+      <div
+        class="owner-photo-placeholder"
+        role="img"
+        aria-label="Space reserved for Leemah’s photograph"
+      >
+        Leemah’s photo
+      </div>
+
+      <div class="hero-copy">
 
         <p class="hero-intro">
           Hi, I’m Leemah. My brand sources affordable fashion pieces that bring out your confidence and style.
@@ -455,20 +473,10 @@
           Check out our collection
         </a>
 
-        <p class="hero-intro" style="margin-top: 16px;">
+        <p class="response-note">
           Place an order and we’ll respond immediately, 24/7.
         </p>
 
-      </div>
-
-      <!-- Replace this placeholder with Leemah's portrait later -->
-
-      <div
-        class="owner-photo-placeholder"
-        role="img"
-        aria-label="Space reserved for Leemah’s portrait"
-      >
-        Leemah’s photo
       </div>
 
     </section>
@@ -492,7 +500,6 @@
           </div>
 
           <div class="product-details">
-
             <h2 class="product-name">Beach Wear</h2>
 
             <div class="product-purchase">
@@ -507,8 +514,8 @@
                 BUY
               </a>
             </div>
-
           </div>
+
         </article>
 
         <article class="product">
@@ -521,7 +528,6 @@
           </div>
 
           <div class="product-details">
-
             <h2 class="product-name">Simple Native Attire</h2>
 
             <div class="product-purchase">
@@ -536,8 +542,8 @@
                 BUY
               </a>
             </div>
-
           </div>
+
         </article>
 
         <article class="product">
@@ -550,7 +556,6 @@
           </div>
 
           <div class="product-details">
-
             <h2 class="product-name">Premium Tunic</h2>
 
             <div class="product-purchase">
@@ -565,8 +570,8 @@
                 BUY
               </a>
             </div>
-
           </div>
+
         </article>
 
       </div>
@@ -579,7 +584,6 @@
   <footer>
 
     <div class="footer-inner">
-
       <div class="footer-brand">Leemah Luxe</div>
 
       <a
@@ -590,7 +594,6 @@
       >
         +234 803 769 1354
       </a>
-
     </div>
 
     <div class="copyright">
