@@ -1,63 +1,773 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#171713">
-<title>Leemah Luxe | Modern Menswear</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--black:#171713;--cream:#f5f1e8;--gold:#b9a477;--muted:#8a877e;--line:#e8e0d1}
-body{background:var(--cream);color:var(--black);font-family:"Cormorant Garamond",Georgia,serif}
-header{position:sticky;top:0;z-index:20;background:rgba(245,241,232,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:12px}
-.ll-icon{width:44px;height:44px;border:1px solid var(--gold);display:grid;place-items:center;position:relative;background:#fff}
-.ll-icon .l1,.ll-icon .l2{font-family:"Cormorant Garamond",serif;font-size:26px;line-height:1;font-weight:300;position:absolute}
-.ll-icon .l1{left:10px;top:6px} .ll-icon .l2{left:20px;top:12px;color:var(--gold);font-style:italic}
-.brand-name{font-size:17px;letter-spacing:3px;text-transform:uppercase;line-height:1}
-.brand-sub{margin-top:4px;font-family:Inter,sans-serif;font-size:8px;letter-spacing:2.8px;text-transform:uppercase;color:#777166}
-.h-actions{display:flex;align-items:center;gap:18px}
-.icon-btn{width:28px;height:28px;display:grid;place-items:center;background:none;border:0;cursor:pointer}
-.icon-btn svg{width:22px;height:22px;stroke:var(--black)}
-.cart-wrap{position:relative} .cart-badge{position:absolute;top:-6px;right:-8px;background:var(--gold);color:#171713;font-family:Inter,sans-serif;font-size:8px;font-weight:700;width:16px;height:16px;border-radius:50%;display:grid;place-items:center}
-.intro{padding:54px 20px 28px;text-align:center}
-.eyebrow{font-family:Inter,sans-serif;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#82765b;margin-bottom:18px}
-h1{font-weight:300;font-size:clamp(42px,10vw,72px);line-height:.95;letter-spacing:-2px}
-h1 em{color:#93815b;font-style:italic;font-weight:300}
-.collection{padding:10px 0 36px} .sec-head{padding:0 20px 16px;display:flex;justify-content:space-between;align-items:center;font-family:Inter,sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase}
-.image-row{display:flex;gap:14px;overflow-x:auto;padding:0 20px 18px;scroll-snap-type:x mandatory} .image-row::-webkit-scrollbar{display:none}
-.product{flex:0 0 78%;max-width:300px;scroll-snap-align:start} .product img{width:100%;height:410px;object-fit:cover;display:block;background:#ded8cc} .product-caption{padding-top:12px} .product-caption h2{font-size:20px;font-weight:400} .product-caption p{margin-top:6px;font-family:Inter,sans-serif;color:#777166;font-size:10px;letter-spacing:1.5px;text-transform:uppercase}
-.order{background:var(--black);color:var(--cream);padding:44px 20px 40px;text-align:center} .order .eyebrow{color:var(--gold)} .order h2{font-size:38px;line-height:1.1;font-weight:300;margin-bottom:14px} .order p{max-width:310px;margin:0 auto 26px;font-family:Inter,sans-serif;font-size:13px;line-height:1.8;color:#c7c1b5}
-.wa-btn{display:flex;width:100%;min-height:64px;align-items:center;justify-content:center;gap:10px;background:var(--gold);color:#171713;text-decoration:none;font-family:Inter,sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;border:0;padding:18px}
-.wa-btn svg{flex:0 0 auto}
-.order-note{display:block;margin-top:15px;font-family:Inter,sans-serif;font-size:10px;letter-spacing:1px;color:#aaa396}
-footer{background:var(--black);color:#aaa396;border-top:1px solid #37352d;text-align:center;padding:20px;font-family:Inter,sans-serif;font-size:9px;letter-spacing:2px;text-transform:uppercase}
-.wa-float{position:fixed;right:20px;bottom:22px;z-index:50;width:58px;height:58px;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 12px 28px rgba(0,0,0,.22);text-decoration:none;animation:bob 2.2s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-.drawer{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0;transition:.28s} .drawer.open{pointer-events:auto;opacity:1} .drawer-back{position:absolute;inset:0;background:rgba(23,23,19,.4);backdrop-filter:blur(2px)} .drawer-panel{position:absolute;top:0;right:0;height:100%;width:min(86%,360px);background:var(--cream);border-left:1px solid var(--line);padding:24px;transform:translateX(14px);transition:.28s} .drawer.open .drawer-panel{transform:translateX(0)} .drawer h3{font-size:28px;font-weight:300;margin-bottom:8px} .drawer p{font-family:Inter,sans-serif;font-size:13px;color:#716d64;line-height:1.7} .menu-link{display:block;padding:14px 0;border-bottom:1px solid var(--line);font-family:Inter,sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;color:var(--black)}
-@media(min-width:700px){.image-row{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible}.product{max-width:none}.product img{height:520px}.wa-btn{max-width:540px;margin:0 auto}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+
+  <title>Leemah Luxe | Modern Menswear</title>
+  <meta name="description" content="Discover considered modern menswear from Leemah Luxe. Explore our collection and order directly on WhatsApp.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --white: #ffffff;
+      --lilac: #eee8f8;
+      --lavender: #f7f4fc;
+      --purple: #65449a;
+      --purple-dark: #49316f;
+      --ink: #25212d;
+      --muted: #777181;
+      --line: #e9e4f0;
+      --font-body: "DM Sans", sans-serif;
+      --font-display: "Playfair Display", Georgia, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--white);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    /* HEADER */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      min-height: 76px;
+      margin: auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 39px;
+      height: 39px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--purple);
+      color: var(--purple);
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-style: italic;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 18px;
+      letter-spacing: 1.2px;
+      line-height: 1.1;
+    }
+
+    .brand-subtitle {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+    }
+
+    .desktop-nav a {
+      color: var(--muted);
+      font-size: 12px;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .desktop-nav a:hover {
+      color: var(--purple);
+    }
+
+    .header-order {
+      padding: 12px 19px;
+      background: var(--purple);
+      color: var(--white) !important;
+      font-size: 11px !important;
+      font-weight: 600;
+      letter-spacing: .5px;
+    }
+
+    .mobile-menu-button {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border: 0;
+      background: transparent;
+      color: var(--purple-dark);
+      font-size: 25px;
+      cursor: pointer;
+    }
+
+    /* INTRODUCTION */
+
+    .intro {
+      max-width: 1240px;
+      margin: auto;
+      padding: 66px 24px 42px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin-bottom: 13px;
+      color: var(--purple);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .intro h1 {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 6vw, 57px);
+      font-weight: 400;
+      line-height: 1.13;
+      letter-spacing: -.8px;
+    }
+
+    .intro h1 em {
+      color: var(--purple);
+      font-weight: 400;
+    }
+
+    .intro-description {
+      max-width: 440px;
+      margin: 17px auto 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    /* COLLECTION */
+
+    .collection {
+      max-width: 1240px;
+      margin: auto;
+      padding: 10px 24px 76px;
+      scroll-margin-top: 90px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 22px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-heading h2 {
+      font-family: var(--font-display);
+      font-size: 25px;
+      font-weight: 400;
+    }
+
+    .section-heading span {
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .product {
+      min-width: 0;
+    }
+
+    .product-image {
+      position: relative;
+      overflow: hidden;
+      background: var(--lavender);
+      aspect-ratio: 4 / 5;
+    }
+
+    .product-image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .45s ease;
+    }
+
+    .product:hover .product-image img {
+      transform: scale(1.035);
+    }
+
+    .product-details {
+      padding: 17px 1px 0;
+    }
+
+    .product-name {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 1.25;
+    }
+
+    .product-description {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.7;
+      letter-spacing: .7px;
+      text-transform: uppercase;
+    }
+
+    .product-price {
+      display: block;
+      margin-top: 13px;
+      color: var(--purple-dark);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: .2px;
+    }
+
+    .product-order {
+      display: flex;
+      min-height: 47px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-top: 17px;
+      padding: 12px;
+      background: var(--lilac);
+      color: var(--purple-dark);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .6px;
+      text-decoration: none;
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .product-order:hover {
+      background: var(--purple);
+      color: var(--white);
+    }
+
+    /* ORDER SECTION */
+
+    .order-section {
+      padding: 65px 24px;
+      background: var(--lavender);
+      text-align: center;
+      scroll-margin-top: 80px;
+    }
+
+    .order-inner {
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .order-section h2 {
+      margin-bottom: 14px;
+      font-family: var(--font-display);
+      font-size: clamp(30px, 5vw, 43px);
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .order-section p {
+      max-width: 420px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .main-order-button {
+      display: inline-flex;
+      min-height: 54px;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      margin-top: 26px;
+      padding: 16px 28px;
+      background: var(--purple);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-decoration: none;
+      transition: background .2s ease;
+    }
+
+    .main-order-button:hover {
+      background: var(--purple-dark);
+    }
+
+    .contact-number {
+      display: block;
+      margin-top: 15px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: .5px;
+    }
+
+    /* FOOTER */
+
+    .site-footer {
+      padding: 28px 24px;
+      background: var(--white);
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: 19px;
+      letter-spacing: 1px;
+    }
+
+    .footer-caption {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    .footer-copy {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 9px;
+    }
+
+    /* MOBILE WHATSAPP */
+
+    .whatsapp-float {
+      position: fixed;
+      right: 19px;
+      bottom: 20px;
+      z-index: 30;
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--white);
+      border-radius: 50%;
+      background: var(--purple);
+      color: var(--white);
+      box-shadow: 0 5px 20px rgba(55, 35, 85, .2);
+      text-decoration: none;
+    }
+
+    .whatsapp-float svg {
+      width: 25px;
+      height: 25px;
+      fill: currentColor;
+    }
+
+    /* MOBILE NAVIGATION */
+
+    .mobile-nav {
+      display: none;
+      padding: 8px 24px 18px;
+      border-top: 1px solid var(--line);
+      background: var(--white);
+    }
+
+    .mobile-nav.open {
+      display: grid;
+      gap: 0;
+    }
+
+    .mobile-nav a {
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 12px;
+      text-decoration: none;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 700px) {
+      .header-inner {
+        min-height: 68px;
+        padding: 0 18px;
+      }
+
+      .desktop-nav {
+        display: none;
+      }
+
+      .mobile-menu-button {
+        display: block;
+      }
+
+      .intro {
+        padding: 48px 20px 32px;
+      }
+
+      .intro-description {
+        max-width: 320px;
+        font-size: 12px;
+      }
+
+      .collection {
+        padding: 8px 16px 54px;
+      }
+
+      .section-heading {
+        margin-bottom: 16px;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px 13px;
+      }
+
+      .product-name {
+        font-size: 18px;
+      }
+
+      .product-description {
+        font-size: 9px;
+        letter-spacing: .3px;
+      }
+
+      .product-price {
+        font-size: 14px;
+      }
+
+      .product-order {
+        min-height: 43px;
+        padding: 10px 5px;
+        font-size: 9px;
+      }
+
+      .order-section {
+        padding: 53px 22px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .product-name {
+        font-size: 21px;
+      }
+
+      .product-description {
+        font-size: 10px;
+      }
+
+      .product-price {
+        font-size: 16px;
+      }
+
+      .product-order {
+        font-size: 11px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<header>
-<div class="brand"><div class="ll-icon"><span class="l1">L</span><span class="l2">L</span></div><div><div class="brand-name">Leemah Luxe</div><div class="brand-sub">Modern Menswear</div></div></div>
-<div class="h-actions">
-<button class="icon-btn" id="menuBtn"><svg fill="none" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/></svg></button>
-<div class="cart-wrap"><button class="icon-btn" id="cartBtn"><svg fill="none" stroke-width="1.4" viewBox="0 0 24 24"><path d="M6 7h14l-1.4 10.5a1 1 0 01-1 .9H8.4a1 1 0 01-1-.9L6 7z"/><path d="M9 7V5.5A2.5 2.5 0 0111.5 3h1A2.5 2.5 0 0115 5.5V7"/></svg></button><span class="cart-badge">0</span></div>
-</div>
-</header>
-<main>
-<section class="intro"><div class="eyebrow">Modern Luxury</div><h1>Bespoke Gentlemen's Wears<br><em>for men with intention.</em></h1></section>
-<section class="collection"><div class="sec-head"><span>Our Bestsellers</span></div>
-<div class="image-row">
-<article class="product"><img src="resort.jpg.JPG" alt="Resort Stripe Co-ord"><div class="product-caption"><h2>The Resort Co-ord</h2><p>Beige · Crochet Stripe · Beach Club</p></div></article>
-<article class="product"><img src="powder.jpg.JPG" alt="Powder Blue Kaftan Set"><div class="product-caption"><h2>Powder Kaftan Set</h2><p>Sky Blue · Linen Feel · Soft Tailored</p></div></article>
-<article class="product"><img src="mocha.jpg.JPG" alt="Mocha Lace Tunic"><div class="product-caption"><h2>Mocha Lace Tunic</h2><p>Chestnut · Open Lace · White Trousers</p></div></article>
-</div></section>
-<section class="order" id="order"><div class="eyebrow">Your Style, Your Choice</div><h2>Find your next<br>signature look.</h2><p>24/7 Orders · Fast Response · Direct on WhatsApp</p><a class="wa-btn" id="waMain" href="https://wa." target="_blank"><svg width="18" height="18" viewBox="0 0 24 24" fill="#171713"><path d="M19.05 4.94A9.91 9.91 0 0012.03 2C6.58 2 2.15 6.43 2.15 10.88c0 1.56.41 3.08 1.19 4.42L2 22l6.9-1.81a9.84 9.84 0 004.7 1.19h.01c5.45 0 9.88-4.43 9.88-9.88 0-2.64-1.03-5.12-2.9-6.99zm-7.02 15.26h-.01a8.14 8.14 0 01-4.15-1.14l-.3-.17-4.09 1.07 1.09-3.99-.2-.31a8.2 8.2 0 01-1.26-4.39C3.41 7.13 6.99 3.3 12.03 3.3c2.16 0 4.2.84 5.73 2.37a8.05 8.05 0 012.37 5.71c0 5.04-4.1 8.82-8.1 8.82zm4.5-6.14c-.25-.12-1.47-.73-1.7-.81s-.39-.12-.56.12-.64.81-.79.98-.3.19-.55.06c-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72s-.02-.39.1-.51c.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43s-.56-1.35-.76-1.85c-.2-.48-.4-.42-.56-.42h-.48c-.16 0-.43.06-.65.31s-.86.84-.86 2.05.88 2.38 1 2.55c.12.16 1.73 2.65 4.2 3.71.59.25 1.05.4 1.4.52.59.19 1.13.16 1.55.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.23-.17-.48-.29z"/></svg> Order on WhatsApp</a><span class="order-note">Personal service · Direct ordering</span></section>
-</main>
-<footer>Leemah Luxe · Modern Menswear · <span id="year"></span></footer>
-<a class="wa-float" id="waFloat" href="https://wa.me/+2348037691354" target="_blank" aria-label="WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="#171713"><path d="M19.05 4.94A9.91 9.91 0 0012.03 2C6.58 2 2.15 6.43 2.15 10.88c0 1.56.41 3.08 1.19 4.42L2 22l6.9-1.81a9.84 9.84 0 004.7 1.19h.01c5.45 0 9.88-4.43 9.88-9.88 0-2.64-1.03-5.12-2.9-6.99zm-7.02 15.26h-.01a8.14 8.14 0 01-4.15-1.14l-.3-.17-4.09 1.07 1.09-3.99-.2-.31a8.2 8.2 0 01-1.26-4.39C3.41 7.13 6.99 3.3 12.03 3.3c2.16 0 4.2.84 5.73 2.37a8.05 8.05 0 012.37 5.71c0 5.04-4.1 8.82-8.1 8.82zm4.5-6.14c-.25-.12-1.47-.73-1.7-.81s-.39-.12-.56.12-.64.81-.79.98-.3.19-.55.06c-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72s-.02-.39.1-.51c.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43s-.56-1.35-.76-1.85c-.2-.48-.4-.42-.56-.42h-.48c-.16 0-.43.06-.65.31s-.86.84-.86 2.05.88 2.38 1 2.55c.12.16 1.73 2.65 4.2 3.71.59.25 1.05.4 1.4.52.59.19 1.13.16 1.55.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.23-.17-.48-.29z"/></svg></a>
-<div class="drawer" id="menuDrawer"><div class="drawer-back"></div><div class="drawer-panel"><button class="icon-btn" id="closeMenu" style="margin-left:auto"><svg fill="none" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h3>The Collection</h3><p style="margin-bottom:22px">Modern menswear, considered.</p><a class="menu-link" href="#order">Shop All</a><a class="menu-link" href="#order">Resort</a><a class="menu-link" href="#order">Kaftan Sets</a><a class="menu-link" href="#order">Lace Tunics</a><a class="wa-btn" style="margin-top:22px" href="https://wa.me/+2348037691354" target="_blank"><svg width="18" height="18" viewBox="0 0 24 24" fill="#171713"><path d="M19.05 4.94A9.91 9.91 0 0012.03 2C6.58 2 2.15 6.43 2.15 10.88c0 1.56.41 3.08 1.19 4.42L2 22l6.9-1.81a9.84 9.84 0 004.7 1.19h.01c5.45 0 9.88-4.43 9.88-9.88 0-2.64-1.03-5.12-2.9-6.99zm-7.02 15.26h-.01a8.14 8.14 0 01-4.15-1.14l-.3-.17-4.09 1.07 1.09-3.99-.2-.31a8.2 8.2 0 01-1.26-4.39C3.41 7.13 6.99 3.3 12.03 3.3c2.16 0 4.2.84 5.73 2.37a8.05 8.05 0 012.37 5.71c0 5.04-4.1 8.82-8.1 8.82zm4.5-6.14c-.25-.12-1.47-.73-1.7-.81s-.39-.12-.56.12-.64.81-.79.98-.3.19-.55.06c-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72s-.02-.39.1-.51c.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43s-.56-1.35-.76-1.85c-.2-.48-.4-.42-.56-.42h-.48c-.16 0-.43.06-.65.31s-.86.84-.86 2.05.88 2.38 1 2.55c.12.16 1.73 2.65 4.2 3.71.59.25 1.05.4 1.4.52.59.19 1.13.16 1.55.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.23-.17-.48-.29z"/></svg> Chat on WhatsApp</a></div></div>
-<div class="drawer" id="cartDrawer"><div class="drawer-back"></div><div class="drawer-panel"><button class="icon-btn" id="closeCart" style="margin-left:auto"><svg fill="none" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h3>Your Bag</h3><p>Your selection is curated via WhatsApp. No cart checkout — we style you directly.</p><div style="margin-top:28px;padding:18px;border:1px dashed #d9d2c4;text-align:center;font-family:Inter,sans-serif;font-size:12px;letter-spacing:1px">Bag empty — explore collection</div><a class="wa-btn" style="margin-top:22px" href="https://wa.me/+2348037691354?text=Hello%20Leemah%20Luxe%2C%20I%20want%20to%20place%20an%20order." target="_blank"><svg width="18" height="18" viewBox="0 0 24 24" fill="#171713"><path d="M19.05 4.94A9.91 9.91 0 0012.03 2C6.58 2 2.15 6.43 2.15 10.88c0 1.56.41 3.08 1.19 4.42L2 22l6.9-1.81a9.84 9.84 0 004.7 1.19h.01c5.45 0 
+
+  <header class="site-header">
+    <div class="header-inner">
+
+      <a class="brand" href="#" aria-label="Leemah Luxe home">
+        <span class="brand-mark">L</span>
+        <span>
+          <span class="brand-name">Leemah Luxe</span>
+          <span class="brand-subtitle">Modern Menswear</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#collection">Collection</a>
+        <a href="#order">How to Order</a>
+        <a class="header-order" href="https://wa.me/2348037691354?text=Hello%20Leemah%20Luxe%2C%20I%27d%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener">
+          Contact Us
+        </a>
+      </nav>
+
+      <button
+        class="mobile-menu-button"
+        id="menuButton"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <a href="#collection">Collection</a>
+      <a href="#order">How to Order</a>
+      <a href="https://wa.me/2348037691354" target="_blank" rel="noopener">Contact on WhatsApp</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="intro">
+      <div class="eyebrow">The Leemah Luxe Collection</div>
+
+      <h1>
+        Modern menswear.<br>
+        <em>Considered style.</em>
+      </h1>
+
+      <p class="intro-description">
+        Thoughtfully selected pieces for the modern gentleman.
+        Discover your next signature look.
+      </p>
+    </section>
+
+    <section class="collection" id="collection">
+
+      <div class="section-heading">
+        <h2>Explore the Collection</h2>
+        <span>03 Pieces</span>
+      </div>
+
+      <div class="product-grid">
+
+        <!-- PRODUCT 1 -->
+
+        <article class="product">
+          <div class="product-image">
+            <img
+              src="resort.jpg.JPG"
+              alt="The Resort Co-ord in beige crochet stripe"
+              loading="eager"
+            >
+          </div>
+
+          <div class="product-details">
+            <h3 class="product-name">The Resort Co-ord</h3>
+
+            <p class="product-description">
+              Beige · Crochet Stripe · Beach Club
+            </p>
+
+            <strong class="product-price">₦64,999</strong>
+
+            <a
+              class="product-order"
+              href="https://wa.me/2348037691354?text=Hello%20Leemah%20Luxe%2C%20I%27d%20like%20to%20order%20The%20Resort%20Co-ord%20for%20%E2%82%A664%2C999."
+              target="_blank"
+              rel="noopener"
+            >
+              Order on WhatsApp
+            </a>
+          </div>
+        </article>
+
+        <!-- PRODUCT 2 -->
+
+        <article class="product">
+          <div class="product-image">
+            <img
+              src="powder.jpg.JPG"
+              alt="Powder Blue Kaftan Set"
+              loading="lazy"
+            >
+          </div>
+
+          <div class="product-details">
+            <h3 class="product-name">Powder Kaftan Set</h3>
+
+            <p class="product-description">
+              Sky Blue · Linen Feel · Soft Tailored
+            </p>
+
+            <strong class="product-price">₦64,999</strong>
+
+            <a
+              class="product-order"
+              href="https://wa.me/2348037691354?text=Hello%20Leemah%20Luxe%2C%20I%27d%20like%20to%20order%20the%20Powder%20Kaftan%20Set%20for%20%E2%82%A664%2C999."
+              target="_blank"
+              rel="noopener"
+            >
+              Order on WhatsApp
+            </a>
+          </div>
+        </article>
+
+        <!-- PRODUCT 3 -->
+
+        <article class="product">
+          <div class="product-image">
+            <img
+              src="mocha.jpg.JPG"
+              alt="Mocha Lace Tunic with white trousers"
+              loading="lazy"
+            >
+          </div>
+
+          <div class="product-details">
+            <h3 class="product-name">Mocha Lace Tunic</h3>
+
+            <p class="product-description">
+              Chestnut · Open Lace · White Trousers
+            </p>
+
+            <strong class="product-price">₦64,999</strong>
+
+            <a
+              class="product-order"
+              href="https://wa.me/2348037691354?text=Hello%20Leemah%20Luxe%2C%20I%27d%20like%20to%20order%20the%20Mocha%20Lace%20Tunic%20for%20%E2%82%A664%2C999."
+              target="_blank"
+              rel="noopener"
+            >
+              Order on WhatsApp
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="order-section" id="order">
+      <div class="order-inner">
+
+        <div class="eyebrow">A Personal Shopping Experience</div>
+
+        <h2>Your next look is one message away.</h2>
+
+        <p>
+          Ready to order or need more details?
+          Speak directly with Leemah Luxe on WhatsApp.
+          We'll be happy to assist.
+        </p>
+
+        <a
+          class="main-order-button"
+          href="https://wa.me/2348037691354?text=Hello%20Leemah%20Luxe%2C%20I%27d%20like%20to%20make%20an%20enquiry%20about%20your%20collection."
+          target="_blank"
+          rel="noopener"
+        >
+          Order on WhatsApp
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <span class="contact-number">
+          +234 803 769 1354
+        </span>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">Leemah Luxe</div>
+    <div class="footer-caption">Modern Menswear</div>
+    <div class="footer-copy">
+      © <span id="currentYear"></span> Leemah Luxe. All rights reserved.
+    </div>
+  </footer>
+
+  <a
+    class="whatsapp-float"
+    href="https://wa.me/2348037691354?text=Hello%20Leemah%20Luxe%2C%20I%27d%20like%20to%20make%20an%20enquiry."
+    target="_blank"
+    rel="noopener"
+    aria-label="Chat with Leemah Luxe on WhatsApp"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.5 0 .1 5.4.1 12c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.7a12 12 0 0 0 5.8 1.5h.1c6.6 0 12-5.4 12-12 0-3.2-1.3-6.1-3.7-8.3ZM12.1 21.7c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.3-.4a9.7 9.7 0 0 1-1.5-5.1c0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9a9.7 9.7 0 0 1 2.9 6.9c0 5.3-4.4 9.7-9.7 9.7Zm5.4-7.3c-.3-.1-1.6-.8-1.9-.9-.2-.1-.4-.1-.6.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.6-1.5-.9-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.1.1-1.3-.1-.1-.3-.2-.6-.3Z"/>
+    </svg>
+  </a>
+
+  <script>
+    const menuButton = document.getElementById("menuButton");
+    const mobileNav = document.getElementById("mobileNav");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = mobileNav.classList.toggle("open");
+
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation" : "Open navigation"
+      );
+
+      menuButton.textContent = isOpen ? "×" : "☰";
+    });
+
+    mobileNav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        mobileNav.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation");
+        menuButton.textContent = "☰";
+      });
+    });
+
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
