@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>Leemah Luxe</title>
-  <meta name="description" content="Stylish Fashion at affordable prices. Ready made wears and Quality Fabrics in bulk and retail.">
+  <meta name="description" content="Affordable fashion pieces that bring out your confidence and style. Ready-made wears and quality fabrics in bulk and retail.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -89,36 +89,87 @@
       padding: 0 5%;
     }
 
-    .brand-intro {
+    /* HERO */
+
+    .hero {
       max-width: 1440px;
       margin: 0 auto;
-      padding: 25px 0 22px;
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 30px;
+      padding: 48px 0 50px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(280px, .75fr);
+      align-items: center;
+      gap: clamp(32px, 7vw, 100px);
       border-bottom: 1px solid var(--line);
     }
 
-    .brand-intro p {
-      margin: 0;
-      color: var(--wine);
-      font-family: var(--serif);
-      font-size: clamp(17px, 2vw, 22px);
-      line-height: 1.45;
+    .hero-copy {
+      max-width: 650px;
     }
 
-    .brand-intro small {
-      flex-shrink: 0;
-      color: var(--muted);
-      font-size: 10px;
-      letter-spacing: 1px;
+    .hero h1 {
+      margin: 0 0 22px;
+      color: var(--wine);
+      font-family: var(--serif);
+      font-size: clamp(34px, 5vw, 62px);
+      font-weight: 500;
+      line-height: 1.12;
     }
+
+    .hero-intro {
+      margin: 0;
+      max-width: 560px;
+      color: var(--muted);
+      font-size: clamp(15px, 1.5vw, 17px);
+      line-height: 1.85;
+    }
+
+    .hero-action {
+      display: inline-block;
+      margin-top: 27px;
+      padding: 14px 22px;
+      background: var(--burgundy);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .8px;
+      transition: background .2s ease;
+    }
+
+    .hero-action:hover {
+      background: var(--wine);
+    }
+
+    /* OWNER PHOTO PLACEHOLDER */
+
+    .owner-photo-placeholder {
+      width: 100%;
+      max-width: 390px;
+      justify-self: end;
+      aspect-ratio: 4 / 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--blush);
+      color: var(--burgundy);
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* COLLECTION */
 
     .collection {
       max-width: 1440px;
       margin: 0 auto;
-      padding: 28px 0 65px;
+      padding: 36px 0 65px;
+    }
+
+    .collection-heading {
+      margin: 0 0 25px;
+      color: var(--wine);
+      font-family: var(--serif);
+      font-size: clamp(27px, 3vw, 38px);
+      font-weight: 500;
     }
 
     .products {
@@ -198,6 +249,8 @@
       background: var(--wine);
     }
 
+    /* FOOTER */
+
     footer {
       padding: 34px 5% 24px;
       background: var(--wine);
@@ -234,6 +287,8 @@
       font-size: 10px;
     }
 
+    /* WHATSAPP BUTTON */
+
     .whatsapp-float {
       position: fixed;
       right: 22px;
@@ -262,6 +317,8 @@
       fill: currentColor;
     }
 
+    /* MOBILE */
+
     @media (max-width: 760px) {
       header {
         min-height: 72px;
@@ -276,22 +333,31 @@
         padding: 0 4%;
       }
 
-      .brand-intro {
-        padding: 19px 0 17px;
-        display: block;
+      .hero {
+        padding: 32px 0 35px;
+        grid-template-columns: 1fr;
+        gap: 26px;
       }
 
-      .brand-intro p {
-        font-size: 18px;
+      .hero h1 {
+        font-size: clamp(35px, 9vw, 48px);
       }
 
-      .brand-intro small {
-        display: block;
-        margin-top: 9px;
+      .hero-intro {
+        font-size: 15px;
+      }
+
+      .owner-photo-placeholder {
+        max-width: none;
+        aspect-ratio: 5 / 4;
       }
 
       .collection {
-        padding: 20px 0 48px;
+        padding: 28px 0 48px;
+      }
+
+      .collection-heading {
+        margin-bottom: 19px;
       }
 
       .products {
@@ -370,68 +436,170 @@
   </header>
 
   <main>
-    <section class="brand-intro">
-      <p>Stylish Fashion at affordable prices. Ready made wears and Quality Fabrics in bulk and retail.</p>
-      <small>Ready-to-wear · Fabrics · Bulk & Retail</small>
+
+    <!-- HERO INTRODUCTION -->
+
+    <section class="hero" aria-labelledby="hero-title">
+
+      <div class="hero-copy">
+
+        <h1 id="hero-title">
+          Making you look good is what we do best.
+        </h1>
+
+        <p class="hero-intro">
+          Hi, I’m Leemah. My brand sources affordable fashion pieces that bring out your confidence and style.
+        </p>
+
+        <a class="hero-action" href="#collection">
+          Check out our collection
+        </a>
+
+        <p class="hero-intro" style="margin-top: 16px;">
+          Place an order and we’ll respond immediately, 24/7.
+        </p>
+
+      </div>
+
+      <!-- Replace this placeholder with Leemah's portrait later -->
+
+      <div
+        class="owner-photo-placeholder"
+        role="img"
+        aria-label="Space reserved for Leemah’s portrait"
+      >
+        Leemah’s photo
+      </div>
+
     </section>
 
+    <!-- BESTSELLERS -->
+
     <section class="collection" id="collection">
+
+      <h2 class="collection-heading">Our Bestsellers</h2>
+
       <div class="products">
 
         <article class="product">
+
           <div class="product-photo">
-            <img src="resort.jpg.JPG" alt="Beach & Resort Wear" fetchpriority="high">
+            <img
+              src="resort.jpg.JPG"
+              alt="Beach Wear"
+              fetchpriority="high"
+            >
           </div>
+
           <div class="product-details">
+
             <h2 class="product-name">Beach Wear</h2>
+
             <div class="product-purchase">
               <span class="price">₦64,999</span>
-              <a class="product-order" href="https://wa.me/2348037691354?text=Hello%20Leemah%20Luxe%2C%20I%27d%20like%20to%20buy%20Beach%20%26%20Resort%20Wear." target="_blank" rel="noopener noreferrer">BUY</a>
+
+              <a
+                class="product-order"
+                href="https://wa.me/2348037691354?text=Hello%20Leemah%20Luxe%2C%20I%27d%20like%20to%20buy%20Beach%20Wear."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                BUY
+              </a>
             </div>
+
           </div>
         </article>
 
         <article class="product">
+
           <div class="product-photo">
-            <img src="powder.jpg.JPG" alt="Simple Native Attire">
+            <img
+              src="powder.jpg.JPG"
+              alt="Simple Native Attire"
+            >
           </div>
+
           <div class="product-details">
+
             <h2 class="product-name">Simple Native Attire</h2>
+
             <div class="product-purchase">
               <span class="price">₦64,999</span>
-              <a class="product-order" href="https://wa.me/2348037691354?text=Hello%20Leemah%20Luxe%2C%20I%27d%20like%20to%20buy%20Simple%20Native%20Attire." target="_blank" rel="noopener noreferrer">BUY</a>
+
+              <a
+                class="product-order"
+                href="https://wa.me/2348037691354?text=Hello%20Leemah%20Luxe%2C%20I%27d%20like%20to%20buy%20Simple%20Native%20Attire."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                BUY
+              </a>
             </div>
+
           </div>
         </article>
 
         <article class="product">
+
           <div class="product-photo">
-            <img src="mocha.jpg.JPG" alt="Premium Tunic">
+            <img
+              src="mocha.jpg.JPG"
+              alt="Premium Tunic"
+            >
           </div>
+
           <div class="product-details">
+
             <h2 class="product-name">Premium Tunic</h2>
+
             <div class="product-purchase">
               <span class="price">₦64,999</span>
-              <a class="product-order" href="https://wa.me/2348037691354?text=Hello%20Leemah%20Luxe%2C%20I%27d%20like%20to%20buy%20Premium%20Tunic." target="_blank" rel="noopener noreferrer">BUY</a>
+
+              <a
+                class="product-order"
+                href="https://wa.me/2348037691354?text=Hello%20Leemah%20Luxe%2C%20I%27d%20like%20to%20buy%20Premium%20Tunic."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                BUY
+              </a>
             </div>
+
           </div>
         </article>
 
       </div>
     </section>
+
   </main>
 
+  <!-- FOOTER -->
+
   <footer>
+
     <div class="footer-inner">
+
       <div class="footer-brand">Leemah Luxe</div>
-      <a class="footer-contact" href="https://wa.me/2348037691354" target="_blank" rel="noopener noreferrer">
+
+      <a
+        class="footer-contact"
+        href="https://wa.me/2348037691354"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         +234 803 769 1354
       </a>
+
     </div>
+
     <div class="copyright">
       © <span id="year"></span> Leemah Luxe
     </div>
+
   </footer>
+
+  <!-- FLOATING WHATSAPP -->
 
   <a
     class="whatsapp-float"
@@ -440,14 +608,18 @@
     rel="noopener noreferrer"
     aria-label="Chat with Leemah Luxe on WhatsApp"
   >
+
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M20.52 3.48A11.82 11.82 0 0 0 12.1 0C5.55 0 .22 5.33.22 11.88c0 2.09.55 4.13 1.6 5.93L.12 24l6.34-1.66a11.9 11.9 0 0 0 5.64 1.43h.01c6.55 0 11.88-5.33 11.88-11.88a11.8 11.8 0 0 0-3.47-8.41ZM12.1 21.75h-.01a9.86 9.86 0 0 1-5.02-1.37l-.36-.21-3.76.99 1-3.66-.23-.38a9.84 9.84 0 0 1-1.51-5.24c0-5.45 4.44-9.89 9.9-9.89a9.82 9.82 0 0 1 7 2.9 9.82 9.82 0 0 1 2.89 7c0 5.45-4.44 9.89-9.9 9.89Zm5.43-7.41c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.8-1.49-1.78-1.67-2.08-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.48-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.09 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/>
     </svg>
+
     WhatsApp
+
   </a>
 
   <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
   </script>
 
 </body>
