@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>Leemah Luxe</title>
-  <meta name="description" content="Leemah Luxe. A considered collection of pieces for everyday dressing and beyond.">
+  <meta name="description" content="Stylish Fashion at affordable prices. Ready made wears and Quality Fabrics in bulk and retail.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -59,8 +59,8 @@
     }
 
     header {
-      min-height: 94px;
-      padding: 22px 6%;
+      min-height: 88px;
+      padding: 20px 6%;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -84,41 +84,47 @@
       padding-bottom: 5px;
     }
 
+    .intro {
+      padding: 29px 6% 31px;
+      background: #eee3df;
+      text-align: center;
+    }
+
+    .intro p {
+      max-width: 760px;
+      margin: 0 auto;
+      color: var(--wine);
+      font-family: var(--serif);
+      font-size: clamp(21px, 3.2vw, 30px);
+      line-height: 1.4;
+    }
+
     main {
       width: min(1120px, 90%);
       margin: 0 auto;
     }
 
-    .intro {
-      padding: 53px 0 34px;
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      gap: 20px;
-    }
-
-    .intro h1 {
-      margin: 0;
-      font-family: var(--serif);
-      font-weight: 400;
-      font-size: clamp(30px, 4vw, 42px);
-      color: var(--wine);
-    }
-
-    .intro p {
-      margin: 0 0 5px;
-      max-width: 300px;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.7;
-      text-align: right;
-    }
-
     .collection {
+      padding: 42px 0 75px;
+    }
+
+    .collection-heading {
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    .collection-heading h1 {
+      margin: 0;
+      color: var(--wine);
+      font-family: var(--serif);
+      font-size: 35px;
+      font-weight: 400;
+    }
+
+    .products {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 27px;
-      padding-bottom: 78px;
     }
 
     .product {
@@ -146,7 +152,7 @@
     }
 
     .product-details {
-      padding: 15px 1px 0;
+      padding: 14px 1px 0;
     }
 
     .product-name {
@@ -158,19 +164,12 @@
       color: var(--wine);
     }
 
-    .product-description {
-      margin: 7px 0 13px;
-      color: var(--muted);
-      font-size: 10px;
-      letter-spacing: .5px;
-      line-height: 1.6;
-    }
-
     .product-purchase {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      margin-top: 12px;
       padding-top: 12px;
       border-top: 1px solid var(--line);
     }
@@ -183,29 +182,19 @@
     }
 
     .product-order {
-      color: var(--burgundy);
+      display: inline-block;
+      padding: 9px 17px;
+      background: var(--burgundy);
+      color: white;
       font-size: 10px;
       font-weight: 600;
-      letter-spacing: .5px;
-      border-bottom: 1px solid var(--rose);
-      padding-bottom: 4px;
-      white-space: nowrap;
-    }
-
-    .closing-note {
-      margin-bottom: 70px;
-      padding: 34px 25px;
-      background: #eee3df;
+      letter-spacing: 1px;
       text-align: center;
+      transition: background .2s ease;
     }
 
-    .closing-note p {
-      max-width: 510px;
-      margin: 0 auto;
-      color: var(--wine);
-      font-family: var(--serif);
-      font-size: clamp(21px, 3vw, 29px);
-      line-height: 1.45;
+    .product-order:hover {
+      background: var(--wine);
     }
 
     footer {
@@ -259,12 +248,11 @@
       font-size: 12px;
       font-weight: 600;
       box-shadow: 0 4px 16px rgba(0,0,0,.16);
-      transition: transform .2s ease, box-shadow .2s ease;
+      transition: transform .2s ease;
     }
 
     .whatsapp-float:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(0,0,0,.2);
     }
 
     .whatsapp-float svg {
@@ -288,21 +276,20 @@
       }
 
       .intro {
-        padding: 39px 0 25px;
-        align-items: start;
-        flex-direction: column;
-        gap: 8px;
-      }
-
-      .intro p {
-        text-align: left;
-        max-width: 340px;
+        padding: 25px 6%;
       }
 
       .collection {
+        padding: 34px 0 55px;
+      }
+
+      .collection-heading h1 {
+        font-size: 30px;
+      }
+
+      .products {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 28px 15px;
-        padding-bottom: 55px;
       }
 
       .product-photo {
@@ -313,18 +300,13 @@
         font-size: 20px;
       }
 
-      .product-description {
-        font-size: 9px;
-      }
-
       .product-purchase {
         align-items: flex-start;
         flex-direction: column;
       }
 
-      .closing-note {
-        margin-bottom: 48px;
-        padding: 29px 18px;
+      .product-order {
+        min-width: 85px;
       }
 
       .footer-inner {
@@ -335,7 +317,7 @@
     }
 
     @media (max-width: 390px) {
-      .collection {
+      .products {
         gap: 24px 12px;
       }
 
@@ -345,10 +327,6 @@
 
       .price {
         font-size: 13px;
-      }
-
-      .product-order {
-        font-size: 9px;
       }
 
       .whatsapp-float {
@@ -377,90 +355,91 @@
 
   <header>
     <a class="brand" href="#">Leemah Luxe</a>
-    <a class="header-link" href="#collection">The collection</a>
+    <a class="header-link" href="#collection">Shop collection</a>
   </header>
 
+  <section class="intro">
+    <p>
+      Stylish Fashion at affordable prices. Ready made wears and Quality Fabrics in bulk and retail.
+    </p>
+  </section>
+
   <main>
-    <section class="intro" id="collection">
-      <h1>Selected pieces</h1>
-      <p>A little detail, a good fit, and pieces worth reaching for again.</p>
-    </section>
+    <section class="collection" id="collection">
 
-    <section class="collection">
+      <div class="collection-heading">
+        <h1>Our Collection</h1>
+      </div>
 
-      <article class="product">
-        <div class="product-photo">
-          <img
-            src="resort.jpg.JPG"
-            alt="The Resort Co-ord in beige crochet stripe"
-            fetchpriority="high"
-          >
-        </div>
-        <div class="product-details">
-          <h2 class="product-name">The Resort Co-ord</h2>
-          <p class="product-description">Beige · Crochet Stripe · Beach Club</p>
-          <div class="product-purchase">
-            <span class="price">₦64,999</span>
-            <a
-              class="product-order"
-              href="https://wa.me/2348037691354?text=Hello%20Leemah%20Luxe%2C%20I%27m%20enquiring%20about%20The%20Resort%20Co-ord."
-              target="_blank"
-              rel="noopener noreferrer"
-            >Enquire</a>
+      <div class="products">
+
+        <article class="product">
+          <div class="product-photo">
+            <img
+              src="resort.jpg.JPG"
+              alt="The Resort Co-ord"
+              fetchpriority="high"
+            >
           </div>
-        </div>
-      </article>
-
-      <article class="product">
-        <div class="product-photo">
-          <img
-            src="powder.jpg.JPG"
-            alt="Powder Kaftan Set in sky blue"
-            loading="lazy"
-          >
-        </div>
-        <div class="product-details">
-          <h2 class="product-name">Powder Kaftan Set</h2>
-          <p class="product-description">Sky Blue · Linen Feel · Soft Tailored</p>
-          <div class="product-purchase">
-            <span class="price">₦64,999</span>
-            <a
-              class="product-order"
-              href="https://wa.me/2348037691354?text=Hello%20Leemah%20Luxe%2C%20I%27m%20enquiring%20about%20the%20Powder%20Kaftan%20Set."
-              target="_blank"
-              rel="noopener noreferrer"
-            >Enquire</a>
+          <div class="product-details">
+            <h2 class="product-name">The Resort Co-ord</h2>
+            <div class="product-purchase">
+              <span class="price">₦64,999</span>
+              <a
+                class="product-order"
+                href="https://wa.me/2348037691354?text=Hello%20Leemah%20Luxe%2C%20I%27d%20like%20to%20buy%20The%20Resort%20Co-ord."
+                target="_blank"
+                rel="noopener noreferrer"
+              >BUY</a>
+            </div>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <article class="product">
-        <div class="product-photo">
-          <img
-            src="mocha.jpg.JPG"
-            alt="Mocha Lace Tunic with white trousers"
-            loading="lazy"
-          >
-        </div>
-        <div class="product-details">
-          <h2 class="product-name">Mocha Lace Tunic</h2>
-          <p class="product-description">Chestnut · Open Lace · White Trousers</p>
-          <div class="product-purchase">
-            <span class="price">₦64,999</span>
-            <a
-              class="product-order"
-              href="https://wa.me/2348037691354?text=Hello%20Leemah%20Luxe%2C%20I%27m%20enquiring%20about%20the%20Mocha%20Lace%20Tunic."
-              target="_blank"
-              rel="noopener noreferrer"
-            >Enquire</a>
+        <article class="product">
+          <div class="product-photo">
+            <img
+              src="powder.jpg.JPG"
+              alt="Powder Kaftan Set"
+              loading="lazy"
+            >
           </div>
-        </div>
-      </article>
+          <div class="product-details">
+            <h2 class="product-name">Powder Kaftan Set</h2>
+            <div class="product-purchase">
+              <span class="price">₦64,999</span>
+              <a
+                class="product-order"
+                href="https://wa.me/2348037691354?text=Hello%20Leemah%20Luxe%2C%20I%27d%20like%20to%20buy%20the%20Powder%20Kaftan%20Set."
+                target="_blank"
+                rel="noopener noreferrer"
+              >BUY</a>
+            </div>
+          </div>
+        </article>
 
-    </section>
+        <article class="product">
+          <div class="product-photo">
+            <img
+              src="mocha.jpg.JPG"
+              alt="Mocha Lace Tunic"
+              loading="lazy"
+            >
+          </div>
+          <div class="product-details">
+            <h2 class="product-name">Mocha Lace Tunic</h2>
+            <div class="product-purchase">
+              <span class="price">₦64,999</span>
+              <a
+                class="product-order"
+                href="https://wa.me/2348037691354?text=Hello%20Leemah%20Luxe%2C%20I%27d%20like%20to%20buy%20the%20Mocha%20Lace%20Tunic."
+                target="_blank"
+                rel="noopener noreferrer"
+              >BUY</a>
+            </div>
+          </div>
+        </article>
 
-    <section class="closing-note">
-      <p>Good pieces. Lovely details. Nothing unnecessary.</p>
+      </div>
     </section>
   </main>
 
